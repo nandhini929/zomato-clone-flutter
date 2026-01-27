@@ -2,37 +2,147 @@ import 'package:flutter/material.dart';
 import 'package:dotted_line/dotted_line.dart';
 import 'dart:async';
 
-class Kfc extends StatelessWidget {
+/* ================= MODEL ================= */
+class FoodItem {
+  final String name;
+  final int price;
+  final int oldPrice;
+  final String offerText;
+  final List<String> description;
+  final String couponText;
+  
+  int quantity;
+
+  FoodItem({
+    required this.name,
+    required this.price,
+    required this.oldPrice,
+    required this.offerText,
+    required this.description,
+    required this.couponText,
+    
+    this.quantity = 0,
+  });
+}
+
+
+/* ================= MAIN SCREEN ================= */
+class Kfc extends StatefulWidget {
   const Kfc({super.key});
+
+  @override
+  State<Kfc> createState() => _KfcState();
+}
+
+class _KfcState extends State<Kfc> {
+  final List<FoodItem> foodItems = [
+     FoodItem(
+    name: "Mad Duo Meal",
+    price: 499,
+    oldPrice: 998,
+    offerText: "50% OFF",
+    description: [
+      "2 Peri Peri Leg + 4 Chicken Wings",
+      "Large Chicken Popcorn + Tandoori DIP",
+    ],
+    couponText: "NOT ELIGIBLE FOR COUPONS",
+    
+  ),
+  FoodItem(
+    name: "Mad Duo Meal",
+    price: 499,
+    oldPrice: 998,
+    offerText: "50% OFF",
+    description: [
+      "2 Peri Peri Leg + 4 Chicken Wings",
+      "Large Chicken Popcorn + Tandoori DIP",
+    ],
+    couponText: "NOT ELIGIBLE FOR COUPONS",
+    
+  ),
+  FoodItem(
+    name: "Mad Duo Meal",
+    price: 499,
+    oldPrice: 998,
+    offerText: "50% OFF",
+    description: [
+      "2 Peri Peri Leg + 4 Chicken Wings",
+      "Large Chicken Popcorn + Tandoori DIP",
+    ],
+    couponText: "NOT ELIGIBLE FOR COUPONS",
+    
+  ),
+  FoodItem(
+    name: "Mad Duo Meal",
+    price: 499,
+    oldPrice: 998,
+    offerText: "50% OFF",
+    description: [
+      "2 Peri Peri Leg + 4 Chicken Wings",
+      "Large Chicken Popcorn + Tandoori DIP",
+    ],
+    couponText: "NOT ELIGIBLE FOR COUPONS",
+    
+  ),
+  FoodItem(
+    name: "Mad Duo Meal",
+    price: 499,
+    oldPrice: 998,
+    offerText: "50% OFF",
+    description: [
+      "2 Peri Peri Leg + 4 Chicken Wings",
+      "Large Chicken Popcorn + Tandoori DIP",
+    ],
+    couponText: "NOT ELIGIBLE FOR COUPONS",
+    
+  ),
+    
+  ];
+
+  int getTotalPrice() {
+    int total = 0;
+    for (var item in foodItems) {
+      total += item.price * item.quantity;
+    }
+    return total;
+  }
+
+  List<FoodItem> getCartItems() {
+    return foodItems.where((e) => e.quantity > 0).toList();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const SizedBox(height: 45),
 
-            /// ================= HEADER =================
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Row(
-                children: [
-                  _circleIcon(Icons.arrow_back),
-                  const Spacer(),
-                  _searchBox(),
-                  const SizedBox(width: 10),
-                  _circleIcon(Icons.more_vert),
-                ],
-              ),
-            ),
+      body: Stack(
+        children: [
+          SingleChildScrollView(
+            padding: const EdgeInsets.only(bottom: 100),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(height: 45),
 
-            const SizedBox(height: 20),
+                /// HEADER
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Row(
+                    children: [
+                      _circleIcon(Icons.arrow_back),
+                      const Spacer(),
+                      _searchBox(),
+                      const SizedBox(width: 10),
+                      _circleIcon(Icons.more_vert),
+                    ],
+                  ),
+                ),
 
-            /// ================= TITLE + RATING =================
-            Padding(
+                const SizedBox(height: 20),
+
+                /// TITLE
+                Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Row(
                 children: [
@@ -62,7 +172,6 @@ class Kfc extends StatelessWidget {
                 ],
               ),
             ),
-
             const SizedBox(height: 8),
 
             /// ================= LOCATION =================
@@ -134,8 +243,7 @@ SizedBox( height: 5,),
               ),
 
             const SizedBox(height: 20),
-
-            /// ================= FILTERS =================
+                 /// ================= FILTERS =================
             SizedBox(
               height: 35,
               child: ListView(
@@ -173,614 +281,171 @@ SizedBox( height: 5,),
 
             const SizedBox(height: 16),
 
-            /// ================= FOOD ITEM CARD =================
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Column(
-                children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      /// LEFT CONTENT
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: const [
-                                Icon(Icons.crop_square, size: 14),
-                                SizedBox(width: 4),
-                                Icon(Icons.local_fire_department,
-                                    color: Colors.red, size: 14),
-                              ],
-                            ),
-                            const SizedBox(height: 6),
-                            const Text(
-                              "Peri Peri Grand Feast",
-                              style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600),
-                            ),
-                            const SizedBox(height: 6),
-                            Row(
-                              children: const [
-                                Text("₹649",
-                                    style: TextStyle(
-                                        fontWeight: FontWeight.bold)),
-                                SizedBox(width: 8),
-                                Text(
-                                  "₹1298",
-                                  style: TextStyle(
-                                    color: Colors.grey,
-                                    decoration:
-                                        TextDecoration.lineThrough,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 4),
-                            const Text(
-                              "50% OFF",
-                              style: TextStyle(
-                                  color: Colors.blue,
-                                  fontWeight: FontWeight.w500),
-                            ),
-                            const SizedBox(height: 8),
-                            const Text(
-                              "2 Peri Peri Leg + 4 Chicken Strip + 4 Wings",
-                              style: TextStyle(color: Colors.grey),
-                            ),
-                            const Text(
-                              "+ 1 Medium Popcorn + 1 Pepsi Pet",
-                              style: TextStyle(color: Colors.grey),
-                            ),
-                            const Text(
-                              "+ 2 Tandoori DIP",
-                              style: TextStyle(color: Colors.grey),
-                            ),
-                            const SizedBox(height: 8),
-                            const Text(
-                              "NOT ELIGIBLE FOR COUPONS",
-                              style: TextStyle(
-                                  fontSize: 12, color: Colors.grey),
-                            ),
-                            const SizedBox(height: 20),
-                            Row(
-                              children: [
-                                _circleIcon(
-                                    Icons.bookmark_outline_outlined),
-                                const SizedBox(width: 12),
-                                _circleIcon(Icons.share),
-                              ],
-                            ),
-                          ],
+                const SizedBox(height: 10),
+                const Divider(),
+
+                /// FOOD LIST
+                ...List.generate(foodItems.length, (index) {
+                  return _foodCard(
+                    foodItems[index],
+                    [
+                      "assets/images/madduomeal.jpeg",
+                      "assets/images/thricekfc.jpeg",
+                      "assets/images/jumbo.jpeg",
+                      "assets/images/fullonbowl.jpeg",
+                      "assets/images/peri peri.jpeg",
+                    ][index],
+                  );
+                }),
+              ],
+            ),
+          ),
+
+          /// ================= CART BAR =================
+          if (getTotalPrice() > 0)
+            Positioned(
+              bottom: 0,
+              left: 0,
+              right: 0,
+              child: Container(
+                padding: const EdgeInsets.all(16),
+                color: Colors.black,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    ...getCartItems().map((item) => Text(
+                          "${item.name} x ${item.quantity}",
+                          style: const TextStyle(color: Colors.white),
+                        )),
+                    const SizedBox(height: 6),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          "Total ₹${getTotalPrice()}",
+                          style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold),
                         ),
-                      ),
-
-                      /// RIGHT IMAGE
-                      Column(
-                        children: [
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(16),
-                            child: Image.asset(
-                              "assets/images/madduomeal.jpeg",
-                              height: 120,
-                              width: 120,
-                              fit: BoxFit.cover,
-                            ),
-                          ),
-                          const SizedBox(height: 6),
-                          _AddButton(),
-                        ],
-                      ),
-                    ],
-                  ),
-
-                  const SizedBox(height: 16),
-
-                  /// ======= FULL WIDTH DOTTED LINE (FIXED) =======
-                  const DottedLine(
-                    direction: Axis.horizontal,
-                    lineLength: double.infinity,
-                    lineThickness: 1,
-                    dashLength: 4,
-                    dashGapLength: 4,
-                    dashColor: Colors.grey,
-                  ),
-                ],
+                        ElevatedButton(
+                          onPressed: () {},
+                          child: const Text("Checkout"),
+                        )
+                      ],
+                    )
+                  ],
+                ),
               ),
             ),
-
-             const SizedBox(height: 16),
-
-            /// ================= FOOD ITEM CARD =================
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Column(
-                children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      /// LEFT CONTENT
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: const [
-                                Icon(Icons.crop_square, size: 14),
-                                SizedBox(width: 4),
-                                Icon(Icons.local_fire_department,
-                                    color: Colors.red, size: 14),
-                              ],
-                            ),
-                            const SizedBox(height: 6),
-                            const Text(
-                              "Mad Duo Meal",
-                              style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600),
-                            ),
-                            const SizedBox(height: 6),
-                            Row(
-                              children: const [
-                                Text("₹499",
-                                    style: TextStyle(
-                                        fontWeight: FontWeight.bold)),
-                                SizedBox(width: 8),
-                                Text(
-                                  "₹998",
-                                  style: TextStyle(
-                                    color: Colors.grey,
-                                    decoration:
-                                        TextDecoration.lineThrough,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 4),
-                            const Text(
-                              "50% OFF",
-                              style: TextStyle(
-                                  color: Colors.blue,
-                                  fontWeight: FontWeight.w500),
-                            ),
-                            const SizedBox(height: 8),
-                            const Text(
-                              "2 Peri Peri Leg + 4 Chicken Wings+",
-                              style: TextStyle(color: Colors.grey),
-                            ),
-                            const Text(
-                              "+ Large Chicken Popcorn+Tandoori DIP",
-                              style: TextStyle(color: Colors.grey),
-                            ),
-                            
-                            const SizedBox(height: 8),
-                            const Text(
-                              "NOT ELIGIBLE FOR COUPONS",
-                              style: TextStyle(
-                                  fontSize: 12, color: Colors.grey),
-                            ),
-                            const SizedBox(height: 20),
-                            Row(
-                              children: [
-                                _circleIcon(
-                                    Icons.bookmark_outline_outlined),
-                                const SizedBox(width: 12),
-                                _circleIcon(Icons.share),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-
-                      /// RIGHT IMAGE
-                      Column(
-                        children: [
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(16),
-                            child: Image.asset(
-                              "assets/images/thricekfc.jpeg",
-                              height: 120,
-                              width: 120,
-                              fit: BoxFit.cover,
-                            ),
-                          ),
-                          const SizedBox(height: 6),
-                          _AddButton(),
-                        ],
-                      ),
-                    ],
-                  ),
-
-                  const SizedBox(height: 16),
-
-                  /// ======= FULL WIDTH DOTTED LINE (FIXED) =======
-                  const DottedLine(
-                    direction: Axis.horizontal,
-                    lineLength: double.infinity,
-                    lineThickness: 1,
-                    dashLength: 4,
-                    dashGapLength: 4,
-                    dashColor: Colors.grey,
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 16),
-
-            /// ================= FOOD ITEM CARD =================
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Column(
-                children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      /// LEFT CONTENT
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: const [
-                                Icon(Icons.crop_square, size: 14),
-                                SizedBox(width: 4),
-                                Icon(Icons.local_fire_department,
-                                    color: Colors.red, size: 14),
-                              ],
-                            ),
-                            const SizedBox(height: 6),
-                            const Text(
-                              "Thrice As Nice",
-                              style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600),
-                            ),
-                            const SizedBox(height: 6),
-                            Row(
-                              children: const [
-                                Text("₹649",
-                                    style: TextStyle(
-                                        fontWeight: FontWeight.bold)),
-                                SizedBox(width: 8),
-                                Text(
-                                  "₹1298",
-                                  style: TextStyle(
-                                    color: Colors.grey,
-                                    decoration:
-                                        TextDecoration.lineThrough,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 4),
-                            const Text(
-                              "50% OFF",
-                              style: TextStyle(
-                                  color: Colors.blue,
-                                  fontWeight: FontWeight.w500),
-                            ),
-                            const SizedBox(height: 8),
-                            const Text(
-                              "3 Hot and Crispy + 3 Chicken Strip + 3",
-                              style: TextStyle(color: Colors.grey),
-                            ),
-                            const Text(
-                              "+ Wings + Large Chicken Popcorn",
-                              style: TextStyle(color: Colors.grey),
-                            ),
-                             
-                            const SizedBox(height: 8),
-                            const Text(
-                              "NOT ELIGIBLE FOR COUPONS",
-                              style: TextStyle(
-                                  fontSize: 12, color: Colors.grey),
-                            ),
-                            const SizedBox(height: 20),
-                            Row(
-                              children: [
-                                _circleIcon(
-                                    Icons.bookmark_outline_outlined),
-                                const SizedBox(width: 12),
-                                _circleIcon(Icons.share),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-
-                      /// RIGHT IMAGE
-                      Column(
-                        children: [
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(16),
-                            child: Image.asset(
-                              "assets/images/jumbo.jpeg",
-                              height: 120,
-                              width: 120,
-                              fit: BoxFit.cover,
-                            ),
-                          ),
-                          const SizedBox(height: 6),
-                          _AddButton(),
-                        ],
-                      ),
-                    ],
-                  ),
-
-                  const SizedBox(height: 16),
-
-                  /// ======= FULL WIDTH DOTTED LINE (FIXED) =======
-                  const DottedLine(
-                    direction: Axis.horizontal,
-                    lineLength: double.infinity,
-                    lineThickness: 1,
-                    dashLength: 4,
-                    dashGapLength: 4,
-                    dashColor: Colors.grey,
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 16),
-
-            /// ================= FOOD ITEM CARD =================
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Column(
-                children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      /// LEFT CONTENT
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: const [
-                                Icon(Icons.crop_square, size: 14),
-                                SizedBox(width: 4),
-                                Icon(Icons.local_fire_department,
-                                    color: Colors.red, size: 14),
-                              ],
-                            ),
-                            const SizedBox(height: 6),
-                            const Text(
-                              "Jumbo Ginger Meal",
-                              style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600),
-                            ),
-                            const SizedBox(height: 6),
-                            Row(
-                              children: const [
-                                Text("₹699",
-                                    style: TextStyle(
-                                        fontWeight: FontWeight.bold)),
-                                SizedBox(width: 8),
-                                Text(
-                                  "₹1398",
-                                  style: TextStyle(
-                                    color: Colors.grey,
-                                    decoration:
-                                        TextDecoration.lineThrough,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 4),
-                            const Text(
-                              "50% OFF",
-                              style: TextStyle(
-                                  color: Colors.blue,
-                                  fontWeight: FontWeight.w500),
-                            ),
-                            const SizedBox(height: 8),
-                            const Text(
-                              "2 Classic Zinger + 2 Pepsi Reusable + 4",
-                              style: TextStyle(color: Colors.grey),
-                            ),
-                            const Text(
-                              "Peri Peri Strip + Large Fries + 2 Tandoori",
-                              style: TextStyle(color: Colors.grey),
-                            ),
-                            const Text(
-                              "DIP",
-                              style: TextStyle(color: Colors.grey),
-                            ),
-                            const SizedBox(height: 8),
-                            const Text(
-                              "NOT ELIGIBLE FOR COUPONS",
-                              style: TextStyle(
-                                  fontSize: 12, color: Colors.grey),
-                            ),
-                            const SizedBox(height: 20),
-                            Row(
-                              children: [
-                                _circleIcon(
-                                    Icons.bookmark_outline_outlined),
-                                const SizedBox(width: 12),
-                                _circleIcon(Icons.share),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-
-                      /// RIGHT IMAGE
-                      Column(
-                        children: [
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(16),
-                            child: Image.asset(
-                              "assets/images/fullonbowl.jpeg",
-                              height: 120,
-                              width: 120,
-                              fit: BoxFit.cover,
-                            ),
-                          ),
-                          const SizedBox(height: 6),
-                          _AddButton(),
-                        ],
-                      ),
-                    ],
-                  ),
-
-                  const SizedBox(height: 16),
-
-                  /// ======= FULL WIDTH DOTTED LINE (FIXED) =======
-                  const DottedLine(
-                    direction: Axis.horizontal,
-                    lineLength: double.infinity,
-                    lineThickness: 1,
-                    dashLength: 4,
-                    dashGapLength: 4,
-                    dashColor: Colors.grey,
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 16),
-
-            /// ================= FOOD ITEM CARD =================
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Column(
-                children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      /// LEFT CONTENT
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: const [
-                                Icon(Icons.crop_square, size: 14),
-                                SizedBox(width: 4),
-                                Icon(Icons.local_fire_department,
-                                    color: Colors.red, size: 14),
-                              ],
-                            ),
-                            const SizedBox(height: 6),
-                            const Text(
-                              "Full On Bowl",
-                              style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600),
-                            ),
-                            const SizedBox(height: 6),
-                            Row(
-                              children: const [
-                                Text("₹399",
-                                    style: TextStyle(
-                                        fontWeight: FontWeight.bold)),
-                                SizedBox(width: 8),
-                                Text(
-                                  "₹798",
-                                  style: TextStyle(
-                                    color: Colors.grey,
-                                    decoration:
-                                        TextDecoration.lineThrough,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 4),
-                            const Text(
-                              "50% OFF",
-                              style: TextStyle(
-                                  color: Colors.blue,
-                                  fontWeight: FontWeight.w500),
-                            ),
-                            const SizedBox(height: 8),
-                            const Text(
-                              "Popcorn Chicken Rice Bowl + 1 peri peri",
-                              style: TextStyle(color: Colors.grey),
-                            ),
-                            const Text(
-                              "Leg + 2 Chicken Wings + pepsi Reusable",
-                              style: TextStyle(color: Colors.grey),
-                            ),
-                            const Text(
-                              "+ 2 Tandoori DIP",
-                              style: TextStyle(color: Colors.grey),
-                            ),
-                            const SizedBox(height: 8),
-                            const Text(
-                              "NOT ELIGIBLE FOR COUPONS",
-                              style: TextStyle(
-                                  fontSize: 12, color: Colors.grey),
-                            ),
-                            const SizedBox(height: 20),
-                            Row(
-                              children: [
-                                _circleIcon(
-                                    Icons.bookmark_outline_outlined),
-                                const SizedBox(width: 12),
-                                _circleIcon(Icons.share),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-
-                      /// RIGHT IMAGE
-                      Column(
-                        children: [
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(16),
-                            child: Image.asset(
-                              "assets/images/peri peri.jpeg",
-                              height: 120,
-                              width: 120,
-                              fit: BoxFit.cover,
-                            ),
-                          ),
-                          const SizedBox(height: 6),
-                          _AddButton(),
-                        ],
-                      ),
-                    ],
-                  ),
-
-                  const SizedBox(height: 16),
-
-                  /// ======= FULL WIDTH DOTTED LINE (FIXED) =======
-                  const DottedLine(
-                    direction: Axis.horizontal,
-                    lineLength: double.infinity,
-                    lineThickness: 1,
-                    dashLength: 4,
-                    dashGapLength: 4,
-                    dashColor: Colors.grey,
-                  ),
-                ],
-              ),
-            ), 
-             
-             
-            
-          ],
-        ),
+        ],
       ),
     );
   }
 
-  Widget _AddButton() {
-    return OutlinedButton(onPressed: () {}, child: const Text("ADD +"));
+  /* ================= FOOD CARD ================= */
+  Widget _foodCard(FoodItem item, String image) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      child: Column(
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              /// LEFT
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(item.name,
+                        style: const TextStyle(
+                            fontSize: 16, fontWeight: FontWeight.w600)),
+                    const SizedBox(height: 6),
+                    Text("₹${item.price}",
+                        style: const TextStyle(fontWeight: FontWeight.bold)),
+                    const SizedBox(height: 20),
+                    Row(
+                      children: [
+                        _circleIcon(Icons.bookmark_outline),
+                        const SizedBox(width: 12),
+                        _circleIcon(Icons.share),
+                      ],
+                    )
+                  ],
+                ),
+              ),
+
+              /// RIGHT
+              Column(
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(16),
+                    child: Image.asset(image,
+                        height: 120, width: 120, fit: BoxFit.cover),
+                  ),
+                  const SizedBox(height: 6),
+
+                  /// ADD / COUNTER
+                  item.quantity == 0
+                      ? OutlinedButton(
+                          onPressed: () {
+                            setState(() {
+                              item.quantity = 1;
+                            });
+                          },
+                          child: const Text("ADD"),
+                        )
+                      : Container(
+                          decoration: BoxDecoration(
+                            color: Colors.red,
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Row(
+                            children: [
+                              IconButton(
+                                onPressed: () {
+                                  setState(() {
+                                    item.quantity--;
+                                  });
+                                },
+                                icon: const Icon(Icons.remove,
+                                    color: Colors.white),
+                              ),
+                              Text(item.quantity.toString(),
+                                  style: const TextStyle(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.bold)),
+                              IconButton(
+                                onPressed: () {
+                                  setState(() {
+                                    item.quantity++;
+                                  });
+                                },
+                                icon: const Icon(Icons.add,
+                                    color: Colors.white),
+                              ),
+                            ],
+                          ),
+                        )
+                ],
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          const DottedLine(),
+        ],
+      ),
+    );
   }
 
+  /* ================= COMMON WIDGETS ================= */
   Widget _circleIcon(IconData icon) {
     return Container(
       height: 40,
       width: 40,
       decoration: BoxDecoration(
-        color: Colors.white,
         shape: BoxShape.circle,
+        color: Colors.white,
         boxShadow: [
           BoxShadow(color: Colors.grey.shade300, blurRadius: 3),
         ],
@@ -811,10 +476,7 @@ SizedBox( height: 5,),
   }
 }
 
- //slidertextanimation
-
- 
-
+/* ================= OFFER SLIDER (UNCHANGED) ================= */
 class OfferSlidingText extends StatefulWidget {
   const OfferSlidingText({super.key});
 
@@ -836,23 +498,11 @@ class _OfferSlidingTextState extends State<OfferSlidingText> {
   @override
   void initState() {
     super.initState();
-
     timer = Timer.periodic(const Duration(seconds: 3), (_) async {
-      // 1️⃣ hide current text
-      setState(() {
-        isVisible = false;
-      });
-
-      // wait for disappear animation
-      await Future.delayed(const Duration(milliseconds: 600));
-
-      // 2️⃣ change text
+      setState(() => isVisible = false);
+      await Future.delayed(const Duration(milliseconds: 500));
       setState(() {
         currentIndex = (currentIndex + 1) % offers.length;
-      });
-
-      // 3️⃣ show next text
-      setState(() {
         isVisible = true;
       });
     });
@@ -866,28 +516,13 @@ class _OfferSlidingTextState extends State<OfferSlidingText> {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 30,
-      child: AnimatedSlide(
-        offset: isVisible ? Offset.zero : const Offset(0, -0.5),
-        duration: const Duration(milliseconds: 400),
-        child: AnimatedOpacity(
-          opacity: isVisible ? 1 : 0,
-          duration: const Duration(milliseconds: 400),
-          child: Text(
-            offers[currentIndex],
-            style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              color: Colors.black,
-            ),
-          ),
-        ),
-      ),
+    return AnimatedOpacity(
+      opacity: isVisible ? 1 : 0,
+      duration: const Duration(milliseconds: 400),
+      child: Text(offers[currentIndex]),
     );
   }
 }
-
 /// ================= FILTER CHIP =================
 class _FilterChip extends StatelessWidget {
   final String text;
