@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'dart:async';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 import 'package:permission_handler/permission_handler.dart';
-import 'package:zomato/laksh.dart';
+//import 'package:zomato/laksh.dart';
 import 'kfc.dart';
 //first git commit test
 
@@ -106,8 +106,8 @@ Future<void> _listen() async {
             begin: AlignmentGeometry.topCenter,
             end: AlignmentGeometry.bottomCenter,
             colors: [
-              const Color.fromARGB(255, 157, 216, 244),
-              const Color.fromARGB(255, 34, 88, 181)
+              const Color.fromARGB(255, 251, 138, 138),
+              const Color.fromARGB(255, 255, 0, 0)
             ])
               ),
               child: Column(
@@ -222,7 +222,7 @@ Future<void> _listen() async {
               child: Container(
                 height: 35,
                 width: 260,
-                color: Colors.red,
+                color: const Color.fromARGB(255, 6, 6, 6),
                 alignment: Alignment.center,
                 child: Text(
                   "BEST COUPONS + FREE DELIVERY",
@@ -679,7 +679,7 @@ Padding(
       children: [
           GestureDetector(
             onTap: () {
-              Navigator.push(context, MaterialPageRoute(builder: (context)=>Laksh()));
+             // Navigator.push(context, MaterialPageRoute(builder: (context)=>Laksh()));
             },
             child: ClipRRect(
           borderRadius: BorderRadius.vertical(

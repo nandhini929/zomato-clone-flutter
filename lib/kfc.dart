@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:dotted_line/dotted_line.dart';
 import 'dart:async';
+import 'checkout_page.dart';
+
 
 /* ================= MODEL ================= */
 class FoodItem {
@@ -49,7 +51,19 @@ class _KfcState extends State<Kfc> {
     
   ),
   FoodItem(
-    name: "Mad Duo Meal",
+    name: "Thrice As Nice",
+    price: 649,
+    oldPrice: 998,
+    offerText: "50% OFF",
+    description: [
+      "2 Peri Peri Leg + 4 Chicken Wings",
+      "Large Chicken Popcorn + Tandoori DIP",
+    ],
+    couponText: "NOT ELIGIBLE FOR COUPONS",
+    
+  ),
+  FoodItem(
+    name: "Zumbo Zinger Meal",
     price: 499,
     oldPrice: 998,
     offerText: "50% OFF",
@@ -61,7 +75,7 @@ class _KfcState extends State<Kfc> {
     
   ),
   FoodItem(
-    name: "Mad Duo Meal",
+    name: "Full-on Bowl Meal",
     price: 499,
     oldPrice: 998,
     offerText: "50% OFF",
@@ -73,19 +87,7 @@ class _KfcState extends State<Kfc> {
     
   ),
   FoodItem(
-    name: "Mad Duo Meal",
-    price: 499,
-    oldPrice: 998,
-    offerText: "50% OFF",
-    description: [
-      "2 Peri Peri Leg + 4 Chicken Wings",
-      "Large Chicken Popcorn + Tandoori DIP",
-    ],
-    couponText: "NOT ELIGIBLE FOR COUPONS",
-    
-  ),
-  FoodItem(
-    name: "Mad Duo Meal",
+    name: "Peri Peri Grand Feast",
     price: 499,
     oldPrice: 998,
     offerText: "50% OFF",
@@ -309,7 +311,7 @@ SizedBox( height: 5,),
               right: 0,
               child: Container(
                 padding: const EdgeInsets.all(16),
-                color: Colors.black,
+                color: Colors.red,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -329,9 +331,20 @@ SizedBox( height: 5,),
                               fontWeight: FontWeight.bold),
                         ),
                         ElevatedButton(
-                          onPressed: () {},
-                          child: const Text("Checkout"),
-                        )
+  onPressed: () {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => CheckoutPage(
+         
+        ),
+      ),
+    );
+  },
+  child: const Text("Checkout"),
+)
+
+
                       ],
                     )
                   ],
@@ -343,93 +356,130 @@ SizedBox( height: 5,),
     );
   }
 
-  /* ================= FOOD CARD ================= */
+    /* ================= FOOD CARD ================= */
   Widget _foodCard(FoodItem item, String image) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       child: Column(
         children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              /// LEFT
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(item.name,
+          IntrinsicHeight( // ✅ ADDED (very important)
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                /// LEFT
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        item.name,
                         style: const TextStyle(
-                            fontSize: 16, fontWeight: FontWeight.w600)),
-                    const SizedBox(height: 6),
-                    Text("₹${item.price}",
-                        style: const TextStyle(fontWeight: FontWeight.bold)),
-                    const SizedBox(height: 20),
-                    Row(
-                      children: [
-                        _circleIcon(Icons.bookmark_outline),
-                        const SizedBox(width: 12),
-                        _circleIcon(Icons.share),
-                      ],
-                    )
-                  ],
-                ),
-              ),
+                            fontSize: 16, fontWeight: FontWeight.w600),
+                      ),
 
-              /// RIGHT
-              Column(
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(16),
-                    child: Image.asset(image,
-                        height: 120, width: 120, fit: BoxFit.cover),
+                      const SizedBox(height: 6),
+
+                      Text(
+                        "₹${item.price}",
+                        style: const TextStyle(
+                            fontWeight: FontWeight.bold, fontSize: 15),
+                      ),
+
+                      // ✅ EXTRA TEXT (NOW IT WILL SHOW)
+                      const SizedBox(height: 4),
+                      Text(
+                        item.offerText,
+                        style: const TextStyle(
+                          color: Colors.red,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+
+                      const SizedBox(height: 4),
+                      Text(
+                        item.couponText,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: Colors.grey,
+                        ),
+                      ),
+
+                      const SizedBox(height: 20),
+
+                      // 🔒 BOOKMARK & SHARE (UNCHANGED)
+                      Row(
+                        children: [
+                          _circleIcon(Icons.bookmark_outline),
+                          const SizedBox(width: 12),
+                          _circleIcon(Icons.share),
+                        ],
+                      )
+                    ],
                   ),
-                  const SizedBox(height: 6),
+                ),
 
-                  /// ADD / COUNTER
-                  item.quantity == 0
-                      ? OutlinedButton(
-                          onPressed: () {
-                            setState(() {
-                              item.quantity = 1;
-                            });
-                          },
-                          child: const Text("ADD"),
-                        )
-                      : Container(
-                          decoration: BoxDecoration(
-                            color: Colors.red,
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          child: Row(
-                            children: [
-                              IconButton(
-                                onPressed: () {
-                                  setState(() {
-                                    item.quantity--;
-                                  });
-                                },
-                                icon: const Icon(Icons.remove,
-                                    color: Colors.white),
-                              ),
-                              Text(item.quantity.toString(),
+                /// RIGHT (UNCHANGED)
+                Column(
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(16),
+                      child: Image.asset(
+                        image,
+                        height: 120,
+                        width: 120,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+
+                    /// ADD / COUNTER (UNCHANGED)
+                    item.quantity == 0
+                        ? OutlinedButton(
+                            onPressed: () {
+                              setState(() {
+                                item.quantity = 1;
+                              });
+                            },
+                            child: const Text("ADD"),
+                          )
+                        : Container(
+                            decoration: BoxDecoration(
+                              color: Colors.red,
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: Row(
+                              children: [
+                                IconButton(
+                                  onPressed: () {
+                                    setState(() {
+                                      item.quantity--;
+                                    });
+                                  },
+                                  icon: const Icon(Icons.remove,
+                                      color: Colors.white),
+                                ),
+                                Text(
+                                  item.quantity.toString(),
                                   style: const TextStyle(
                                       color: Colors.white,
-                                      fontWeight: FontWeight.bold)),
-                              IconButton(
-                                onPressed: () {
-                                  setState(() {
-                                    item.quantity++;
-                                  });
-                                },
-                                icon: const Icon(Icons.add,
-                                    color: Colors.white),
-                              ),
-                            ],
-                          ),
-                        )
-                ],
-              ),
-            ],
+                                      fontWeight: FontWeight.bold),
+                                ),
+                                IconButton(
+                                  onPressed: () {
+                                    setState(() {
+                                      item.quantity++;
+                                    });
+                                  },
+                                  icon: const Icon(Icons.add,
+                                      color: Colors.white),
+                                ),
+                              ],
+                            ),
+                          )
+                  ],
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: 16),
           const DottedLine(),
@@ -437,6 +487,7 @@ SizedBox( height: 5,),
       ),
     );
   }
+
 
   /* ================= COMMON WIDGETS ================= */
   Widget _circleIcon(IconData icon) {
@@ -544,4 +595,21 @@ class _FilterChip extends StatelessWidget {
       ),
     );
   }
+}
+
+
+class CartItem {
+  String id;
+  String title;
+  String imageUrl;
+  int price;
+  int quantity;
+
+  CartItem({
+    required this.id,
+    required this.title,
+    required this.imageUrl,
+    required this.price,
+    this.quantity = 1,
+  });
 }
